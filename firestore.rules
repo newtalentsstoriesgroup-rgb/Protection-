@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// New Talents Content Protection - Firestore security rules.
+// OPEN-ACCESS VARIANT: every visitor gets an anonymous Firebase session and may read/write monitoring data.
+// Anyone who can open the site can therefore also change or spam this data. Deletes of reports are still blocked.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isUser() { return signedIn(); }   // OPEN ACCESS: any Firebase session (anonymous included)
+    function small() { return request.resource.data.keys().size() < 60; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // --- Editorial data ------------------------------------------------------
+    match /articles/{id} {
+      allow read: if isUser();
+      allow create, update: if isUser() && small() && request.resource.data.url is string && request.resource.data.url.size() < 2100;
+      allow delete: if false;
+    }
+    match /articleVersions/{id} {            // immutable history
+      allow read: if isUser();
+      allow create: if isUser() && small();
+      allow update, delete: if false;
+    }
+    match /articleFingerprints/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+
+    // --- Detection results ----------------------------------------------------
+    match /copyrightReports/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+    match /similarityMatches/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+    match /externalSources/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+    match /moderationReports/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+    match /moderationRules/{id} {
+      allow read, create, update, delete: if isUser() && small();
+    }
+    match /imageFingerprints/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+    match /imageMatches/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+
+    // --- Monitoring operations -------------------------------------------------
+    match /monitoredWebsites/{id} {
+      allow read, create, update, delete: if isUser() && small();
+    }
+    match /scanJobs/{id} {
+      allow read, create, update: if isUser() && small();
+      allow delete: if false;
+    }
+    match /scanHistory/{id} {                // immutable
+      allow read: if isUser();
+      allow create: if isUser() && small();
+      allow update, delete: if false;
+    }
+    match /notifications/{id} {
+      allow read, create: if isUser() && small();
+      allow update: if isUser() && onlyChanges(['read', 'updatedAt']);
+      allow delete: if false;
+    }
+    match /systemSettings/{id} {
+      allow read: if isUser();
+      allow create, update: if isUser() && small();
+      allow delete: if false;
+    }
+
+    // --- Audit trail: append-only -------------------------------------------------
+    match /adminLogs/{id} {
+      allow read: if isUser();
+      allow create: if isUser() && request.resource.data.uid == request.auth.uid && small();
+      allow update, delete: if false;
+    }
+
+    // Everything else is denied by default.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

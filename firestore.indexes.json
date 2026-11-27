@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    { "collectionGroup": "articles", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "moderationStatus", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "copyrightReports", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "similarityMatches", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "classification", "order": "ASCENDING" }, { "fieldPath": "textSimilarity", "order": "DESCENDING" }] },
+    { "collectionGroup": "moderationReports", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "notifications", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "read", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "scanJobs", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "monitoredWebsites", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "enabled", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "imageFingerprints", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "owner", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] }
+  ],
+  "fieldOverrides": []
+}
