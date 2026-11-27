@@ -6,12 +6,12 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 
 export const firebaseConfig = {
-  apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.appspot.com',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: 'AIzaSyAKXGjVJXwjzW2DjcJtMvDRikwm3Yc9wzI',
+  authDomain: 'pushhub-fe172.firebaseapp.com',
+  projectId: 'pushhub-fe172',
+  storageBucket: 'pushhub-fe172.firebasestorage.app',
+  messagingSenderId: '271413929582',
+  appId: '1:271413929582:web:ea21b05a32e46aba52687f',
 };
 
 export const isFirebaseConfigured = !firebaseConfig.projectId.startsWith('YOUR_');
